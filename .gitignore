@@ -1,0 +1,11 @@
+# Python / Django
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3-journal
+*.log
+.env
+
+# IDE
+.vscode/*
+!.vscode/extensions.json

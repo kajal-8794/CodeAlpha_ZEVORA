@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZEVORA Store</title>
+    <style>
+      :root {
+        --bg: #f6f5f2;
+        --surface: #ffffff;
+        --ink: #18181b;
+        --muted: #52525b;
+        --accent: #b45309;
+        --accent-soft: #fef3c7;
+        --border: #e4e4e7;
+      }
+  
+      * {
+        box-sizing: border-box;
+      }
+  
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+  
+      .topbar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+  
+      .topbar-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+  
+      .brand {
+        margin: 0;
+        font-size: 1.5rem;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+      }
+  
+      .admin-link {
+        text-decoration: none;
+        color: var(--ink);
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+  
+      .admin-link:hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+  
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+  
+      .section-title {
+        margin: 0 0 20px;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+  
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+  
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+  
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(24, 24, 27, 0.08);
+      }
+  
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 1.2rem;
+        text-transform: capitalize;
+      }
+  
+      .desc {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+  
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+  
+      .price {
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+  
+      .badge {
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+  
+      .badge.out {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+  
+      .empty {
+        background: var(--surface);
+        border: 1px dashed var(--border);
+        border-radius: 14px;
+        padding: 40px;
+        text-align: center;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <h1 class="brand">ZEVORA</h1>
+        <div style="display:flex; gap:10px;">
+          <a class="admin-link" href="{% url 'cart_detail' %}">Cart ({{ cart_count }})</a>
+          <a class="admin-link" href="/admin/">Admin Panel</a>
+        </div>
+      </div>
+    </header>
+  
+    <main class="container">
+      <p class="section-title">Featured Collection</p>
+  
+      <div class="grid">
+        {% for product in products %}
+          <article class="card">
+            <div>
+              <h2>{{ product.name }}</h2>
+              <p class="desc">{{ product.description }}</p>
+            </div>
+            <div class="meta">
+              <span class="price">₹{{ product.price }}</span>
+              {% if product.stock > 0 %}
+                <span class="badge">{{ product.stock }} in stock</span>
+              {% else %}
+                <span class="badge out">Out of stock</span>
+              {% endif %}
+            </div>
+            <div style="display:flex; gap:10px; margin-top:8px;">
+              <a class="admin-link" href="{% url 'product_detail' product.slug %}">View Details</a>
+              {% if product.stock > 0 %}
+                <a class="admin-link" style="background:#18181b; color:#fff; border-color:#18181b;" href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+              {% endif %}
+            </div>
+          </article>
+        {% empty %}
+          <div class="empty">No products available yet.</div>
+        {% endfor %}
+      </div>
+    </main>
+  </body>
+  </html>
+ 

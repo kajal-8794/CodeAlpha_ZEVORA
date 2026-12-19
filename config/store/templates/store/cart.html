@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart — ZEVORA</title>
+  <style>
+    :root { --bg:#f6f5f2; --surface:#fff; --ink:#18181b; --muted:#52525b; --border:#e4e4e7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); text-decoration: none; color: var(--ink); background: var(--surface); font-size: 14px; }
+    .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .wrap { max-width: 860px; margin: 32px auto; padding: 0 20px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #fafafa; font-size: 13px; color: var(--muted); }
+    .summary { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong>ZEVORA</strong>
+    <div style="display:flex; gap:10px;">
+      <a class="btn" href="/">Continue Shopping</a>
+      <a class="btn" href="/admin/">Admin Panel</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Your Cart</h1>
+    {% if cart_items %}
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart_items %}
+            <tr>
+              <td><a href="{% url 'product_detail' item.product.slug %}">{{ item.product.name }}</a></td>
+              <td>₹{{ item.product.price }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>₹{{ item.subtotal }}</td>
+              <td><a class="btn" href="{% url 'remove_from_cart' item.product.id %}">Remove</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="summary">
+        <strong>Total: ₹{{ total }}</strong>
+        <a class="btn btn-dark" href="{% url 'checkout' %}">Proceed to Checkout</a>
+      </div>
+    {% else %}
+      <p>Your cart is empty.</p>
+      <a class="btn btn-dark" href="/">Browse Products</a>
+    {% endif %}
+  </main>
+</body>
+</html>

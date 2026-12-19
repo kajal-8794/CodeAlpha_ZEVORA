@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — ZEVORA</title>
+  <style>
+    :root { --bg:#f6f5f2; --surface:#fff; --ink:#18181b; --muted:#52525b; --border:#e4e4e7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .wrap { max-width: 640px; margin: 32px auto; padding: 0 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    label { display: block; font-size: 14px; margin-top: 14px; margin-bottom: 6px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .btn-dark { margin-top: 20px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font-size: 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong>ZEVORA</strong>
+    <a href="{% url 'cart_detail' %}">Back to Cart</a>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <h1>Checkout</h1>
+      {% for item in cart_items %}
+        <div class="row">
+          <span>{{ item.product.name }} × {{ item.quantity }}</span>
+          <strong>₹{{ item.subtotal }}</strong>
+        </div>
+      {% endfor %}
+      <div class="row">
+        <strong>Total</strong>
+        <strong>₹{{ total }}</strong>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        <label for="id_name">Full Name</label>
+        <input id="id_name" name="customer_name" type="text" required />
+
+        <label for="id_email">Email</label>
+        <input id="id_email" name="customer_email" type="email" required />
+
+        <label for="id_address">Shipping Address</label>
+        <textarea id="id_address" name="shipping_address" rows="3" required></textarea>
+
+        <button class="btn-dark" type="submit">Place Order</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

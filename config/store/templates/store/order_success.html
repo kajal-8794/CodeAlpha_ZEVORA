@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Placed — ZEVORA</title>
+  <style>
+    :root { --bg:#f6f5f2; --surface:#fff; --ink:#18181b; --muted:#52525b; --border:#e4e4e7; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+    .wrap { max-width: 600px; margin: 64px auto; padding: 0 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px; text-align: center; }
+    .btn { display: inline-block; margin-top: 20px; padding: 10px 18px; border-radius: 8px; background: var(--ink); color: #fff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <h1>Order Placed!</h1>
+      <p>Thank you for your order.</p>
+      {% if order %}
+        <p><strong>Order ID:</strong> #{{ order.id }}</p>
+      {% endif %}
+      <a class="btn" href="/">Back to Store</a>
+    </div>
+  </main>
+</body>
+</html>
